@@ -1,0 +1,142 @@
+<style>
+  :root {
+    color-scheme: light;
+  }
+
+  :root[data-tema="escuro"] {
+    color-scheme: dark;
+
+    --background: #15111A;
+    --card: #1E1826;
+    --foreground: #EFE9F3;
+    --muted-foreground: #A9A1B4;
+    --border: #37303F;
+    --primary: #C87BD8;
+    --muted: var(--card);
+
+    --programacao: #F2698C;
+    --leituras: #57BBD4;
+    --jogos: #F29051;
+    --pensamentos: #F5C64B;
+
+    --programacao-title: var(--programacao);
+    --leituras-title: var(--leituras);
+    --jogos-title: var(--jogos);
+    --pensamentos-title: var(--pensamentos);
+
+    /* Texto dos filtros selecionados, inclusive "Todas". */
+    --selected-light: var(--background);
+    --selected-dark: var(--background);
+    --todas: var(--foreground);
+  }
+
+  .tema-botao {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    flex-shrink: 0;
+    vertical-align: middle;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--primary, var(--accent));
+    cursor: pointer;
+  }
+
+  .tema-botao:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  .tema-botao[hidden],
+  .tema-lua,
+  [data-tema="escuro"] .tema-sol {
+    display: none;
+  }
+
+  [data-tema="escuro"] .tema-lua {
+    display: inline;
+  }
+
+  .blog-shell .site-header {
+    flex-wrap: wrap;
+  }
+
+  .blog-shell .site-header nav {
+    align-items: center;
+  }
+
+  /* Minha sequência usa o blog.css, que tem outros nomes de variáveis. */
+  [data-tema="escuro"] .streak-page {
+    --bg: var(--background);
+    --paper: var(--card);
+    --text: var(--foreground);
+    --muted: var(--muted-foreground);
+    --accent: var(--primary);
+    --accent-dark: var(--primary);
+    --line: var(--border);
+  }
+
+  .streak-page .tema-botao {
+    margin-inline-start: .6rem;
+  }
+
+  [data-tema="escuro"] .cat-card {
+    --cat-soft: var(--card);
+    --cat-ink: var(--cat);
+  }
+
+  [data-tema="escuro"] .cat-programacao { --cat: var(--programacao); }
+  [data-tema="escuro"] .cat-leituras    { --cat: var(--leituras); }
+  [data-tema="escuro"] .cat-jogos       { --cat: var(--jogos); }
+  [data-tema="escuro"] .cat-pensamentos { --cat: var(--pensamentos); }
+
+  [data-tema="escuro"] .lvl-0 { background: var(--border); }
+  [data-tema="escuro"] .lvl-1 { background: #63456F; }
+  [data-tema="escuro"] .lvl-2 { background: #9663A3; }
+  [data-tema="escuro"] .lvl-3 { background: var(--primary); }
+  [data-tema="escuro"] .lvl-4 { background: #EDB9FA; }
+</style>
+
+<script>
+  (() => {
+    const raiz = document.documentElement;
+    const chave = "paginas-soltas-tema";
+
+    try {
+      if (localStorage.getItem(chave) === "escuro") {
+        raiz.dataset.tema = "escuro";
+      }
+    } catch {
+      // Se o armazenamento estiver bloqueado, a página começa no claro.
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const botao = document.querySelector(".tema-botao");
+      if (!botao) return;
+
+      function atualizarBotao() {
+        const escuro = raiz.dataset.tema === "escuro";
+        botao.setAttribute("aria-pressed", String(escuro));
+        botao.title = escuro ? "Ativar tema claro" : "Ativar tema escuro";
+      }
+
+      atualizarBotao();
+      botao.hidden = false;
+
+      botao.addEventListener("click", () => {
+        const tema = raiz.dataset.tema === "escuro" ? "claro" : "escuro";
+        raiz.dataset.tema = tema;
+        atualizarBotao();
+
+        try {
+          localStorage.setItem(chave, tema);
+        } catch {
+          // O botão continua funcionando nesta página.
+        }
+      });
+    });
+  })();
+</script>

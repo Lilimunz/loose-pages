@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;1,500&amp;family=Literata:ital,wght@0,400;0,500;1,400&amp;display=swap">
   <link rel="stylesheet" href="{% static 'blog/paginas-soltas.css' %}">
+  {% include "blog/tema.html" %}
 </head>
 <body class="blog-shell">
   {% include "blog/paginas/simbolos.html" %}
@@ -23,6 +24,8 @@
       <a href="{% url 'post_list' %}" class="nav-active" aria-current="page">Início</a>
       <a href="{% url 'sobre' %}">Sobre mim</a>
       {% endblock %}
+
+      {% include "blog/tema-botao.html" %}
     </nav>
   </header>
   <main class="reading-width main-content">{% block conteudo %}{% endblock %}</main>
