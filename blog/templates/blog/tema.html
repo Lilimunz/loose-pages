@@ -98,6 +98,32 @@
   [data-tema="escuro"] .lvl-2 { background: #9663A3; }
   [data-tema="escuro"] .lvl-3 { background: var(--primary); }
   [data-tema="escuro"] .lvl-4 { background: #EDB9FA; }
+  @media (max-width: 640px) {
+  .blog-shell .site-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .blog-shell .site-header nav {
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .tema-botao {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+  }
+
+  .tema-botao svg {
+    width: 17px;
+    height: 17px;
+  }
+}
 </style>
 
 <script>
