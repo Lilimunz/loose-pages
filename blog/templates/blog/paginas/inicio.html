@@ -1,5 +1,5 @@
 {% extends "blog/paginas/base.html" %}
-{% load i18n %}
+{% load i18n post_formatting %}
 {% block conteudo %}
 <section class="introduction">
   <p class="eyebrow"><span class="small-line"></span> UM DIÁRIO DIGITAL, SEM PRESSA</p>
@@ -31,7 +31,7 @@
           {% if forloop.first and categoria == "todas" %}<span class="latest-label"><span></span>MAIS RECENTE</span>{% endif %}
         </div>
         <h3><a href="{{ detalhe }}?categoria={{ categoria }}">{{ post.title }}{% include "blog/paginas/icone.html" with nome="externo" only %}</a></h3>
-        <p>{{ post.text|truncatewords:34 }}</p>
+        <p>{{ post.text|post_plain_text|truncatewords:34 }}</p>
         <a class="read-link" href="{{ detalhe }}?categoria={{ categoria }}" aria-label="Ler {{ post.title }}">Continuar lendo <span aria-hidden="true">→</span></a>
       </article>
     {% empty %}

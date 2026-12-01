@@ -1,7 +1,7 @@
 {% extends "blog/paginas/base.html" %}
-{% load i18n %}
+{% load i18n post_formatting %}
 {% block titulo %}{{ post.title }} — Páginas soltas{% endblock %}
-{% block descricao %}{{ post.text|truncatewords:25 }}{% endblock %}
+{% block descricao %}{{ post.text|post_plain_text|truncatewords:25 }}{% endblock %}
 {% block menu %}
   <a href="{% url 'post_list' %}?categoria={{ categoria }}" class="nav-active">Início</a>
   <a href="{% url 'sobre' %}">Sobre mim</a>
@@ -15,7 +15,7 @@
     {% language "pt-br" %}<time datetime="{{ post.published_date|date:'Y-m-d' }}">{{ post.published_date|date:"j \d\e F \d\e Y" }}</time>{% endlanguage %}
     <span class="article-author"> · por Alicia</span>
   </header>
-  <div class="article-body">{{ post.text|linebreaks }}</div>
+    <div class="article-body">{{ post.text|post_markdown }}</div>
   {% with total=post.curtidas.count %}
   <form id="curtida" method="post" action="{% url 'curtir' post.pk %}?categoria={{ categoria }}">
     {% csrf_token %}

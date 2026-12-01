@@ -115,6 +115,22 @@ h1, h2, h3, .wordmark { font-family: var(--font-heading); }
 .about-interests span { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--category-title); }
 .about-interests svg { width: 16px; height: 16px; }
 .empty-state { padding-block: 35px; color: var(--muted-foreground); }
+.article-body blockquote {
+  margin: 1.5rem 0;
+  padding: .65rem 1rem;
+  border-inline-start: 4px solid var(--primary);
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+}
+
+.article-body blockquote > :first-child { margin-top: 0; }
+.article-body blockquote > :last-child { margin-bottom: 0; }
+
+.article-body mark {
+  color: inherit;
+  background: color-mix(in srgb, var(--primary) 24%, transparent);
+  padding-inline: .15em;
+  border-radius: .2em;
+}
 @media (min-width: 1500px) { .reading-width { width: min(100% - 64px, 900px); } }
 @media (max-width: 640px) {
   .reading-width { width: calc(100% - 40px); }
